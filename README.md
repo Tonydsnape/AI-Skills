@@ -7,7 +7,7 @@ AI Agent Skills 资料库：游戏开发相关的 Skill 功能对应、功能分
 | 目录 | 用途 |
 |---|---|
 | [`docs/`](docs/README.md) | 与 Skill 直接相关的功能对应和功能分类文档（Word / Excel） |
-| [`skills/`](skills/README.md) | 按功能分类的 Skill 库（每个具体 Skill 子目录包含 `SKILL.md`） |
+| [`skills/`](skills/README.md) | 按提供方/子组分组的 Skill 库（每个具体 Skill 子目录包含 `SKILL.md`） |
 
 ## 文档
 
@@ -18,11 +18,11 @@ AI Agent Skills 资料库：游戏开发相关的 Skill 功能对应、功能分
 
 ## Skills
 
-`skills/` 按功能分类组织，当前已收录：
+`skills/` 按提供方/子组组织，当前已收录：
 
-- **05 · 资源、发版与热更新** → `05-resource-release-hotupdate/hybridclr/`
-  - HybridCLR 官方 8 个 Skill：setup / configure / hotupdate-assembly / aot-generic / avoid-code-strip / monobehaviour / monopinvokecallback / script-language
+- **HybridCLR 官方** → `skills/hybridclr/`
+  - 8 个 Skill：setup / configure / hotupdate-assembly / aot-generic / avoid-code-strip / monobehaviour / monopinvokecallback / script-language
 
-目录约定是 `skills/<功能分类>/<提供方或子组>/<Skill>/SKILL.md`。具体 Skill 目录可复制到 Agent 的 skills 根目录使用。
+目录约定是 `skills/<提供方或子组>/<Skill>/SKILL.md`。具体 Skill 目录可复制到 Agent 的 skills 根目录使用。
 
-来源、版本和许可见 [`skills/05-resource-release-hotupdate/hybridclr/README.md`](skills/05-resource-release-hotupdate/hybridclr/README.md) 与 [`SOURCE.md`](skills/05-resource-release-hotupdate/hybridclr/SOURCE.md)。
+来源、版本和许可见 [`skills/hybridclr/README.md`](skills/hybridclr/README.md) 与 [`SOURCE.md`](skills/hybridclr/SOURCE.md)。
