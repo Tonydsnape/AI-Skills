@@ -22,7 +22,12 @@ AI Agent Skills 资料库：游戏开发相关的 Skill 功能对应、功能分
 
 - **HybridCLR 官方** → `skills/hybridclr/`
   - 8 个 Skill：setup / configure / hotupdate-assembly / aot-generic / avoid-code-strip / monobehaviour / monopinvokecallback / script-language
+- **Unity 官方（Agent Plugin）** → `skills/unity/using-unity/`
+  - 1 个路由 Skill `using-unity` + 38 个参考技能（`references/<name>/<name>.md`），覆盖项目/工程、渲染、2D、UI、物理、音频、本地化、多人、后端、商业化、性能与 XR
 
 目录约定是 `skills/<提供方或子组>/<Skill>/SKILL.md`。具体 Skill 目录可复制到 Agent 的 skills 根目录使用。
 
-来源、版本和许可见 [`skills/hybridclr/README.md`](skills/hybridclr/README.md) 与 [`SOURCE.md`](skills/hybridclr/SOURCE.md)。
+来源、版本和许可：
+
+- HybridCLR：[`skills/hybridclr/SOURCE.md`](skills/hybridclr/SOURCE.md)（MIT）
+- Unity：[`skills/unity/SOURCE.md`](skills/unity/SOURCE.md)（Unity Companion License）

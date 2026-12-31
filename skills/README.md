@@ -18,6 +18,7 @@ skills/
 | 提供方/子组 | 目录 | 当前内容 |
 |---|---|---|
 | HybridCLR 官方 | [`hybridclr/`](hybridclr/) | 8 个官方 Skill；见 [`hybridclr/README.md`](hybridclr/README.md) |
+| Unity 官方（Agent Plugin） | [`unity/`](unity/) | 1 个路由 Skill `using-unity` + 38 个参考技能；见 [`unity/README.md`](unity/README.md) |
 
 后续新增 Skill 按 `<provider-or-group>/<skill>/` 放入即可。
 
