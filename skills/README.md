@@ -22,6 +22,12 @@ skills/
 
 后续新增 Skill 按 `<provider-or-group>/<skill>/` 放入即可。
 
+## 使用注意事项
+
+- 每个具体 Skill 目录（含 `SKILL.md` 及所需文件）才是可加载单元；Unity 的 `using-unity/` 必须整体复制，单独复制 `SKILL.md` 会导致参考文件缺失。
+- 各 Skill 的版本、包依赖、权限与操作风险见对应 README：HybridCLR 见 [`hybridclr/README.md`](hybridclr/README.md)，Unity 见 [`unity/README.md`](unity/README.md) 的“使用注意事项”。
+- 许可不同：HybridCLR 为 MIT；Unity 官方 Skill 为 Unity Companion License，复制或分发时须保留各自 LICENSE 与来源说明。
+
 ## 说明
 
 当前 DSH 会话的 `.agents/skills` 中另有通用游戏技能，但其来源/许可证在本次归档时未逐一核实，因此没有复制到本仓库。若需要，可在确认许可后再加入。

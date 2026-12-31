@@ -19,6 +19,66 @@ Unity 官方插件只安装 **1 个 Skill**——[`using-unity`](using-unity/SKI
 
 加载后只需调用 `using-unity`，由它决定读哪个参考技能。
 
+## 使用注意事项
+
+### 加载与路径
+
+- 复制时保留整个 `using-unity/` 目录结构（`SKILL.md` + `references/` + `LICENSE.md`）。只复制 `SKILL.md`，或把 `references/` 下的 md 当成独立 Skill 安装，都会导致路由找不到参考文件。
+- 只需要加载 `using-unity` 这一个 Skill；38 个参考项由它内部路由，不用逐个安装。
+- 相对路径规则：`SKILL.md` 里的路径相对于 `using-unity/` 根目录；各参考技能（`<name>.md`）里的 `scripts/…`、`references/…` 相对于该技能自己的目录 `using-unity/references/<name>/`，不是 `using-unity/` 根目录。
+- 参考技能里出现“use the `unity-cli` skill”这类说法时，指的是本目录里的同名参考技能，不需要另外下载。
+
+### 环境与版本依赖
+
+- 归档版本为 `0.1.12-beta`（commit `c2eab5c`），是官方 beta 版本；技能内容会随上游更新，升级时以新版为准。
+- 多数技能默认通过 `unity` 命令操作运行中的 Editor（`unity-cli`、`unity-pipeline` 等）。需要安装 **Unity CLI**，并在项目中添加 **`com.unity.pipeline`** 包（Unity 6.0+）；没有 CLI/包时只能得到手工步骤，无法自动执行与验证。
+- 技能会在执行前读取项目的 `ProjectSettings/ProjectVersion.txt` 与 `Packages/packages-lock.json`；示例里的 API 对应特定 Unity/包版本，不要直接照搬到其他版本。
+
+**声明的 Unity 版本要求**（来自各参考技能 frontmatter）：
+
+| Skill | 要求 |
+|---|---|
+| `build-gtk` | Unity >= 6000.6（状态机相关 API 需 6000.7+） |
+| `create-xr` | Unity >= 6000.1 |
+| `fix-3d-physics-collisions` | Unity >= 6000.3 |
+| `manage-sprite-atlas` | Unity >= 6000.3 |
+
+正文中另有的版本限制：`create-ui` 按 Unity 6000.7 及以后编写，旧版本需先确认再继续；`create-2d-physics` 的 2D Physics Core 需 Unity 6000.7+；`unity-pipeline` 的 Multiplayer Play Mode 场景需 Unity 6000.3+ 与 `com.unity.multiplayer.playmode`；`instrument-game-telemetry` 在低于 6000.2 的 Editor 上无法安装 Insights Events 包。
+
+**声明的包依赖**（来自各参考技能 frontmatter）：
+
+| Skill | 包的依赖与版本 |
+|---|---|
+| `create-tile-palette-or-rule-tiles` | `com.unity.2d.tilemap` >= 1.0.0、`com.unity.2d.tilemap.extras` >= 4.0.0 |
+| `import-and-optimize-cad-models` | `com.unity.industry.toolkit` >= 4.0.0（Pixyz / Asset Transformer Toolkit，可能需对应的 Unity 计划权限） |
+| `instrument-game-telemetry` | `com.unity.insights.events` >= 0.1.0-exp.5 |
+| `setup-vivox-voice-chat` | `com.unity.services.vivox` >= 16.4.0 |
+| `shader-graph-create-custom-node` | `com.unity.shadergraph` >= 17.5.0 |
+| `sprite-editor` | `com.unity.2d.sprite` >= 1.0.0 |
+| `urp-postprocessing` | `com.unity.render-pipelines.universal` >= 14.0.0 |
+
+**需要外部服务/账号或额外包的技能**（以各技能文件内的实际检查步骤为准）：
+
+- `build-live-game`、`build-multiplayer-game`、`setup-vivox-voice-chat`、`instrument-game-telemetry`：需要 Unity Gaming Services（UGS）项目与账号；Cloud Code Module 等能力还要求 Unity 6000.7+。
+- `implement-in-app-purchases`：需要 `com.unity.purchasing` 及商店后台配置；`levelplay-unity-integration`：需要 `com.unity.services.levelplay` 及 LevelPlay/广告网络账号。
+- `manage-cloud-build`：需要 Unity Build Automation 权限；`create-xr`：需要 XR/OpenXR 相关包；`project-auditor-fixes`：Unity 6000.4 以下需 `com.unity.project-auditor` 包。
+- `transform-cli`：需要 Asset Transformer SDK（Pixyz）与 Transform CLI；`import-and-optimize-cad-models` 需要已授权的 Asset Transformer Toolkit。
+- `optimize-text-mesh-pro`、`localize-unity-project`：依赖 TMP/UGUI 与 `com.unity.localization`，具体版本按项目已安装的包核对。
+
+### 执行风险与安全
+
+- 会修改项目资产、场景、设置或代码的技能（如 `sprite-editor`、`edit-terrain`、`manage-sprite-atlas`、`urp-postprocessing`、`route-audio-to-mixer-groups`、`migrate-birp-to-urp`、`localize-unity-project`、`optimize-web`、`fix-3d-physics-collisions` 等）在执行前先提交/备份，小批量执行并审查 diff。
+- **38 个参考技能中有 36 个带 `SECURITY.md`，执行前先读**；只有 `manage-cloud-build` 和 `unity-package-management` 没有该文件，涉及云构建或包管理的敏感操作时更要谨慎。
+- 技能中标注 `requiresUserApproval: true` 的命令（例如 `unity self-update`）不要自动执行；`manage-cloud-build` 只通过技能列出的 `unity` 命令操作云构建。
+- `instrument-game-telemetry`、`implement-in-app-purchases`、`levelplay-unity-integration` 涉及隐私、支付与账号信息；使用项目自身的凭据配置，不要把密钥、收据或 Token 提交进仓库。
+- 部分能力会消耗云构建、Cloud Code 或广告相关配额，执行前确认目标项目与账号。
+
+### 更新与维护
+
+- 上游更新时整体替换 `using-unity/` 并同步更新 [`SOURCE.md`](SOURCE.md) 中的 commit；不要手改上游参考文件，如确有修改必须记录。
+- 本仓库只归档 Skill 本体，不包含插件的 hooks、rules 与各客户端 manifest；需要官方完整插件行为请按上游仓库安装。
+- 许可为 **Unity Companion License**（非 MIT，详见下方“许可”），与 HybridCLR 的 MIT 不同，不要混用两者的许可说明。
+
 ## 38 个参考技能
 
 ### 项目与工程基础
